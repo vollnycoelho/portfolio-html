@@ -44,19 +44,22 @@ body, html {
 /* Sidebar Navigation */
 .sidebar {
     position: absolute;
-    left: 2rem;
+    left: 0;
     top: 0;
     bottom: 0;
+    width: 5rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    align-items: center;
     padding: 3rem 0;
     z-index: 10;
+    /* Optional: add background to visualize the sidebar strip if needed */
 }
 
 .logo {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+    writing-mode: horizontal-tb;
+    transform: rotate(-90deg);
     font-family: 'Syne', sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
@@ -68,10 +71,10 @@ body, html {
 .nav-links {
     display: flex;
     flex-direction: column;
-    gap: 3rem;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+    gap: 4rem;
     align-items: center;
+    transform: none; /* Reset previous transform */
+    writing-mode: horizontal-tb; /* Reset writing mode */
 }
 
 .nav-item {
@@ -81,6 +84,8 @@ body, html {
     letter-spacing: 0.1em;
     text-transform: uppercase;
     transition: color 0.3s ease;
+    transform: rotate(-90deg);
+    white-space: nowrap;
 }
 
 .nav-item:hover {
