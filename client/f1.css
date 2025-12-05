@@ -14,10 +14,10 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body, html {
-    height: 100%;
     width: 100%;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
@@ -43,7 +43,7 @@ body, html {
 
 /* Sidebar Navigation */
 .sidebar {
-    position: absolute;
+    position: fixed; /* Fixed so it stays while scrolling */
     left: 0;
     top: 0;
     bottom: 0;
@@ -53,8 +53,10 @@ body, html {
     justify-content: space-between;
     align-items: center;
     padding: 3rem 0;
-    z-index: 10;
-    /* Optional: add background to visualize the sidebar strip if needed */
+    z-index: 100;
+    background-color: transparent; 
+    /* For better visibility on white sections, we might need a mix-blend-mode or specific styling */
+    mix-blend-mode: difference;
 }
 
 .logo {
@@ -73,8 +75,8 @@ body, html {
     flex-direction: column;
     gap: 4rem;
     align-items: center;
-    transform: none; /* Reset previous transform */
-    writing-mode: horizontal-tb; /* Reset writing mode */
+    transform: none; 
+    writing-mode: horizontal-tb;
 }
 
 .nav-item {
@@ -111,7 +113,7 @@ body, html {
 
 /* Main Content Left */
 .content-wrapper {
-    margin-left: 8rem; /* Increased space for sidebar to prevent overlap */
+    margin-left: 8rem; 
     max-width: 600px;
 }
 
@@ -225,6 +227,199 @@ h1 {
     color: var(--text-black);
 }
 
+/* --- NEW SECTIONS --- */
+
+.content-section {
+    padding: 6rem 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.dark-section {
+    background-color: var(--bg-left);
+    color: var(--text-white);
+}
+
+.light-section {
+    background-color: var(--bg-right);
+    color: var(--text-black);
+}
+
+.section-container {
+    max-width: 1000px;
+    width: 100%;
+    padding-left: 5rem; /* Align with content above */
+}
+
+.section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+/* Work Grid */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.project-card {
+    background: rgba(255,255,255,0.05);
+    padding: 2rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.1);
+    border-color: var(--bg-right);
+}
+
+.project-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--bg-right);
+}
+
+.project-card p {
+    color: var(--text-gray);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tags span {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    color: var(--text-white);
+}
+
+/* About Section */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.about-text h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.school, .role {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.degree, .duration {
+    color: rgba(0,0,0,0.7);
+    margin-bottom: 0.5rem;
+}
+
+.grade {
+    font-weight: 600;
+}
+
+.skills-container h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.skill-tag {
+    padding: 0.5rem 1rem;
+    background: var(--text-black);
+    color: var(--bg-right);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Contact Section */
+.contact-section {
+    text-align: center;
+    padding: 8rem 2rem;
+}
+
+.contact-section .section-container {
+    padding-left: 0; /* Center align override */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-text {
+    font-size: 1.5rem;
+    color: var(--text-gray);
+    max-width: 600px;
+    margin-bottom: 3rem;
+    line-height: 1.4;
+}
+
+.contact-details {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.contact-link {
+    color: var(--text-white);
+    text-decoration: none;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--bg-right);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-socials a {
+    color: var(--text-white);
+    font-size: 2rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: var(--bg-right);
+    transform: translateY(-5px);
+}
+
+.copyright {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+    opacity: 0.5;
+}
+
 /* Responsive Design */
 @media (max-width: 968px) {
     .container {
@@ -241,19 +436,23 @@ h1 {
     }
 
     .sidebar {
-        position: relative;
+        position: fixed; 
         flex-direction: row;
-        justify-content: space-between;
         width: 100%;
-        left: 0;
-        padding: 1rem 0;
+        height: auto;
+        bottom: auto;
+        padding: 1rem;
+        background: rgba(10,10,10,0.95); /* Dark background for mobile header */
+        backdrop-filter: blur(10px);
         border-bottom: 1px solid rgba(255,255,255,0.1);
-        margin-bottom: 2rem;
+        mix-blend-mode: normal; /* Reset blend mode for mobile */
     }
 
-    .logo, .nav-links {
-        writing-mode: horizontal-tb;
+    .logo {
         transform: none;
+    }
+
+    .nav-links {
         flex-direction: row;
         gap: 1.5rem;
     }
@@ -265,11 +464,12 @@ h1 {
     }
 
     .socials {
-        display: none; /* Hide sidebar socials on mobile, maybe move to footer */
+        display: none; 
     }
 
     .content-wrapper {
         margin-left: 0;
+        margin-top: 4rem; /* Space for fixed header */
         max-width: 100%;
     }
 
@@ -286,11 +486,11 @@ h1 {
         padding: 2rem;
         background-image: radial-gradient(circle, #000000 1px, transparent 1px);
         background-size: 20px 20px;
-        background-color: var(--bg-right); /* Ensure fallback */
+        background-color: var(--bg-right);
     }
 
     .avatar-img {
-        max-height: 35vh; /* Smaller avatar on mobile */
+        max-height: 35vh;
         filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
     }
     
@@ -300,5 +500,19 @@ h1 {
         right: auto;
         margin-top: 1rem; 
         z-index: 2;
+    }
+
+    /* New Section Mobile Styles */
+    .section-container {
+        padding-left: 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
     }
 }
