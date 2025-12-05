@@ -286,16 +286,41 @@ h1 {
 }
 
 /* Glassmorphism for About Section */
-.about-text, .skills-container {
-    background: rgba(255, 255, 255, 0.25);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
+.about-column {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.glass-box {
     border-radius: 12px;
     padding: 2.5rem;
     box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
 }
 
+.glass-box:hover {
+    transform: translateY(-5px);
+}
+
+.black-glass {
+    background: rgba(10, 10, 10, 0.85); /* Dark background */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-white); /* Ensure text is readable on dark bg */
+}
+
+.black-glass h3 {
+    color: var(--bg-right); /* Yellow headers */
+}
+
+.black-glass .degree, 
+.black-glass .duration {
+    color: var(--text-gray);
+}
+
+/* Override specific styles if needed */
 .skills-container {
     display: flex;
     flex-direction: column;
