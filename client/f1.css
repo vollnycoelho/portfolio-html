@@ -263,6 +263,8 @@ h1 {
         white-space: nowrap;
         font-size: 0.7rem;
     }
+
+    .socials {
         display: none; /* Hide sidebar socials on mobile, maybe move to footer */
     }
 
