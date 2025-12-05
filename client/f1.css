@@ -282,15 +282,23 @@ h1 {
     }
 
     .right-section {
-        min-height: 50vh;
+        min-height: 40vh;
         padding: 2rem;
+        background-image: radial-gradient(circle, #000000 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-color: var(--bg-right); /* Ensure fallback */
+    }
+
+    .avatar-img {
+        max-height: 35vh; /* Smaller avatar on mobile */
+        filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
     }
     
     .action-container {
         position: relative;
         bottom: auto;
         right: auto;
-        margin-top: -2rem; /* Pull up slightly */
+        margin-top: 1rem; 
         z-index: 2;
     }
 }
