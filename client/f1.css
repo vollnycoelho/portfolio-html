@@ -268,16 +268,53 @@ h1 {
 }
 
 .project-card {
-    background: rgba(255,255,255,0.05);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     padding: 2rem;
-    border: 1px solid rgba(255,255,255,0.1);
-    transition: transform 0.3s ease, background 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
 }
 
 .project-card:hover {
     transform: translateY(-5px);
-    background: rgba(255,255,255,0.1);
+    background: rgba(255, 255, 255, 0.08);
     border-color: var(--bg-right);
+    box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.2);
+}
+
+/* Glassmorphism for About Section */
+.about-text, .skills-container {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+.skills-container {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Contact Section Glass Box */
+.contact-details {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 3rem;
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
 }
 
 .project-card h3 {
@@ -376,11 +413,7 @@ h1 {
 }
 
 .contact-details {
-    display: flex;
-    gap: 2rem;
-    margin-bottom: 4rem;
-    flex-wrap: wrap;
-    justify-content: center;
+    /* Previous definition removed as it is now handled by glass box styles */
 }
 
 .contact-link {
