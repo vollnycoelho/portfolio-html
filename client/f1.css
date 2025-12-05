@@ -106,7 +106,7 @@ body, html {
 
 /* Main Content Left */
 .content-wrapper {
-    margin-left: 4rem; /* Space for sidebar */
+    margin-left: 8rem; /* Increased space for sidebar to prevent overlap */
     max-width: 600px;
 }
 
