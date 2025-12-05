@@ -255,9 +255,14 @@ h1 {
         writing-mode: horizontal-tb;
         transform: none;
         flex-direction: row;
+        gap: 1.5rem;
     }
-
-    .socials {
+    
+    .nav-item {
+        transform: none;
+        white-space: nowrap;
+        font-size: 0.7rem;
+    }
         display: none; /* Hide sidebar socials on mobile, maybe move to footer */
     }
 
